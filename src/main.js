@@ -1,3 +1,4 @@
+import {attachStick} from './joystick.js'
 import * as T from 'three'
 import {Game} from './game.js'
 import {createWorld} from './world.js'
@@ -64,7 +65,9 @@ function apply(save=true){
  game.bindings=prefs.keys;game.easy=prefs.difficulty==='Easy';audio.levels()
  if(save)store.write('larva-hunt-v1',prefs)
 }
+const stopStick=attachStick(hud,(x,y)=>{keys.rightAxis=x;keys.forwardAxis=y})
 function resetInput(){
+ stopStick();origin=null;viewPointer=null;walking=null
  keys={};drag=zoom=false;lastPress='';lastKeyUntil=0
 }
 function release(){
@@ -477,7 +480,7 @@ hud.onpointermove=e=>{
   look(game.p,e.clientX-walking,0,1.6);walking=e.clientX
  }
 }
-hud.onlostpointercapture=()=>{walking=null;keys.KeyW=false}
+hud.onlostpointercapture=e=>{if(e.target.dataset.do==='walk'){walking=null;keys.KeyW=false}}
 hud.onclick=e=>{
  if(!game.active)return
  const b=e.target.closest('button')
@@ -506,19 +509,29 @@ hud.onclick=e=>{
  if(id!=='walk')world.focus()
  changed()
 }
-let origin=null
+let origin=null,viewPointer=null,lastTouch
 world.onpointerdown=e=>{
  if(!game.active)return
  if(e.button===2){pressZoom(true);return}
  if(e.button!==0)return
+ if(viewPointer!==null)return
+ viewPointer=e.pointerId
+ lastTouch=[e.clientX,e.clientY]
+ world.setPointerCapture(viewPointer)
  world.focus();origin=[e.clientX,e.clientY];drag=true
 }
 world.onpointermove=e=>{
+ if(e.pointerId!==viewPointer)return
  if(origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])>6)origin=null
- if(e.pointerType==='touch'&&drag)mouse(e)
+ if(e.pointerType==='touch'&&drag){
+  if(game.site)mouse(e)
+  else look(game.p,e.clientX-lastTouch[0],e.clientY-lastTouch[1],prefs.sens/100*1.85)
+  lastTouch=[e.clientX,e.clientY]
+ }
 }
 world.onpointerup=e=>{
- drag=false
+ if(e.button===0&&viewPointer!==e.pointerId)return
+ viewPointer=null;drag=false
  if(e.button===2){pressZoom(false);return}
  if(!origin||!game.active)return
  origin=null
@@ -528,12 +541,11 @@ world.onpointerup=e=>{
  }
  fire()
 }
-window.addEventListener('pointerup',()=>{drag=false;origin=null})
-world.onpointercancel=()=>{drag=false;origin=null}
+world.onpointercancel=world.onlostpointercapture=e=>{if(e.pointerId===viewPointer){viewPointer=null;drag=false;origin=null}}
 const aimPoint=new T.Vector3()
 function render(dt){
  const p=game.p,s=game.site
- if(s!==focusSite){focusTime=0;focusSite=s;L.fx.length=0;zoom=false}
+ if(s!==focusSite){stopStick();focusTime=0;focusSite=s;L.fx.length=0;zoom=false}
  const dx=(+!!keys.ArrowRight-!!keys.ArrowLeft)*dt,dy=(+!!keys.ArrowDown-!!keys.ArrowUp)*dt
  if(!s||s.remote)look(p,dx*780,dy*620,zoom?.48:1)
  else if(dx||dy){

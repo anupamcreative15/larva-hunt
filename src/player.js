@@ -3,7 +3,7 @@ export const radius=.285
 export const home=()=>({x:0,z:16.5,y:0,vx:0,vz:0,vy:0,yaw:0,pitch:-.12,eye:1.15,walk:0,moving:false,fast:false})
 export const ground=(x,z)=> x>=6 && x<=9 && z>3 && z<=10 ? (10-z)*3/7 : x>=6&&x<=15.5&&z<=3&&z>=-7 ? 3:0
 export function move(p,keys,dt,boxes,energy){
- const f=+!!keys.KeyW-!!keys.KeyS,r=+!!keys.KeyD-!!keys.KeyA
+ const f=+!!keys.KeyW-!!keys.KeyS+(keys.forwardAxis||0),r=+!!keys.KeyD-!!keys.KeyA+(keys.rightAxis||0)
  const low=keys.KeyC||keys.ControlLeft||keys.ControlRight
  p.fast=!!((keys.ShiftLeft||keys.ShiftRight)&&energy>20&&!low&&(f||r))
  const speed=(low?1.6:p.fast?5.65:energy<20?2:3.1)/Math.max(1,Math.hypot(f,r)),s=Math.sin(p.yaw),c=Math.cos(p.yaw)
