@@ -1,0 +1,54 @@
+Chrome 159.0.8154.59 dist/index.html
+near E Inspect · Forgotten bucket
+lens 0 Aim and click · 2 left
+lens 1 Aim and click · 1 left
+lens 2 E Empty and scrub with Papa
+near E Inspect · Abandoned tyre
+tyre 0 Aim and click · 3 left
+tyre 1 Aim and click · 2 left
+tyre 2 Aim and click · 1 left
+tyre 3 E Ask the mechanic to drain it
+drain E Survey from safety · Blocked drain
+win Gali secured!
+3 / 3 secured · 7 hits · 100% accuracy · 0m 21s
+
+Small actions can protect an entire community.
+
+Infected mosquitoes can spread dengue through bites. Larvae cannot infect you directly. The Pulse and meters are fictional.
+
+Ask an adult to check, empty and scrub containers weekly and cover stored water. Leave hazards to adults. Anyone feeling ill should seek medical care. Prevention cannot cure dengue.
+
+Play again
+Review sites
+Main menu
+diagnostic Try again, Avi
+0 / 3 secured · 0 hits · 0% accuracy · 0m 0s
+
+Jury diagnostic • Defeat preview. Getting ill is never your fault. Try using protection and asking for help early.
+
+Infected mosquitoes can spread dengue through bites. Larvae cannot infect you directly. The Pulse and meters are fictional.
+
+Ask an adult to check, empty and scrub containers weekly and cover stored water. Leave hazards to adults. Anyone feeling ill should seek medical care. Prevention cannot cure dengue.
+
+Retry mission
+Review missed objectives
+Main menu
+restart GUARD
+100
+ENERGY
+100
+DANGER
+12 / 100
+JURY DEMO   •   0 / 3 SAFE
+FORGOTTEN BUCKET
+◆ 4 m
+W A S D Walk to the orange bucket
+Drag or arrows   Look
+M   Map · H   Hint · P   Pause
+SCANNER
+CLICK TO SCAN
+1
+2
+3
+4
+5 0 errors frames 1033

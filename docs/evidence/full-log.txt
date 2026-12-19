@@ -1,0 +1,43 @@
+lock acquired true
+paused
+site 0 PLAYING,0,0,0,14.206175246377407,0,100
+secured PLAYING,1,0,0,14.206175246377407,0,100
+site 4 PLAYING,1,4,9.609824767368991,-2.1929999999800653,3,100
+secured PLAYING,2,4,9.609824767368991,-2.1929999999800653,3,100
+site 1 PLAYING,2,1,1.4570000000000052,5.55717525801244,0,100
+secured PLAYING,3,1,1.4570000000000052,5.55717525801244,0,100
+site 2 PLAYING,3,2,-8.803824741987642,0.039000000000083454,0,100
+secured PLAYING,4,2,-8.803824741987642,0.039000000000083454,0,100
+site 3 PLAYING,4,3,-10.29182508371545,-4.641999999731698,0,100
+secured PLAYING,5,3,-10.29182508371545,-4.641999999731698,0,100
+site 5 PLAYING,5,5,-8.990000000000013,-10.903824741987549,0,100
+secured PLAYING,6,5,-8.990000000000013,-10.903824741987549,0,100
+site 6 PLAYING,6,6,-6.510000000038173,-12.856824790606558,0,100
+secured PLAYING,7,6,-6.510000000038173,-12.856824790606558,0,100
+site 7 PLAYING,7,7,3.688824741987631,-12.856999999999907,0,100
+secured VICTORY_STORY,8,7,3.688824741987631,-12.856999999999907,0,100
+win Gali secured!
+8 / 8 secured · 27 hits · 77% accuracy · 1m 1s
+
+Small actions can protect an entire community.
+
+Infected mosquitoes can spread dengue through bites. Larvae cannot infect you directly. The Pulse and meters are fictional.
+
+Ask an adult to check, empty and scrub containers weekly and cover stored water. Leave hazards to adults. Anyone feeling ill should seek medical care. Prevention cannot cure dengue.
+
+Play again
+Review sites
+Main menu
+loss Try again, Avi
+0 / 8 secured · 0 hits · 0% accuracy · 3m 38s
+
+Protection depleted. Getting ill is never your fault. Try using protection and asking for help early.
+
+Infected mosquitoes can spread dengue through bites. Larvae cannot infect you directly. The Pulse and meters are fictional.
+
+Ask an adult to check, empty and scrub containers weekly and cover stored water. Leave hazards to adults. Anyone feeling ill should seek medical care. Prevention cannot cure dengue.
+
+Retry mission
+Review missed objectives
+Main menu
+all route checks passed 0 console errors
