@@ -142,9 +142,9 @@ export function results(g){
 }
 export function storyMarkup(slides,n,label,auto,replay){
  const [image,title,caption]=slides[n],last=n===slides.length-1
- return '<div class="film"><img alt="" src="'+(globalThis.LH_ART?.[image]||'art/'+image+'.webp')+'"><div class="filmTop"><b>'+label+' &nbsp; • &nbsp; '+(n+1)+' / '+slides.length+'</b>'+btn('skip',replay?'Close story':label==='The promise'?'Skip story':'Skip to results')+'</div>'+
+ return '<div class="film"><img alt="" src="'+(globalThis.LH_ART?.[image]||'art/'+image+'.webp')+'"><div class="filmTop"><b>'+label+' &nbsp; • &nbsp; '+(n+1)+' / '+slides.length+'</b>'+btn('skip',replay?'Close story':label==='The promise'?'Skip story':'Skip story')+'</div>'+
  '<div class="caption"><h2>'+title+'</h2><p>'+caption+'</p><div class="track"><i style="width:'+100*(n+1)/slides.length+'%"></i></div><footer>'+(n?btn('prev','‹ Previous'):'')+btn('auto',auto?'Auto on':'Auto off')+
- btn('next',last?replay?'Back to title':(label==='The promise'?'Start mission':'See results'):'Next ›','primary')+'</footer></div></div>'
+ btn('next',last?replay?'Back to title':(label==='The promise'?'Start mission':'Prevention tips'):'Next ›','primary')+'</footer></div></div>'
 }
 export function status(g){
  const s=g.site||g.near||g.sites.find(a=>!a.done)
@@ -153,4 +153,12 @@ export function status(g){
  'Open '+(g.sites.length-g.done)+'   stamina '+Math.ceil(g.energy)+'   guard '+Math.ceil(g.guard),s?.name,
  s?.done?'Secured':stages[s?.stage]+' → '+Math.ceil(s?.left)+'s (compressed)',
  'Adult  '+s?.adult.state,'Larvae  '+(s?.larvae.map(l=>l.state).join(' ')||'—'),g.decision==='Assist'?'Slower targets + guidance':g.key('KeyH')+'  Contextual hint'].join('\n')
+}
+export function prevention(){
+ const cards=[
+  ['loss1','Check water weekly','With an adult, empty and scrub buckets and plant trays once a week. Turn unused containers upside down.'],
+  ['ready4','Cover up','Wear a loose, long-sleeved shirt and long trousers to help prevent mosquito bites.'],
+  ['intro6','Use repellent safely','Ask an adult to help you apply mosquito repellent before going outdoors. Follow the instructions on the label.']
+ ]
+ return '<section class="prevention"><header><small>LARVA HUNT</small><h2>How to prevent mosquito bites</h2></header><div class="tips">'+cards.map(([pic,title,copy])=>'<article><img alt="" src="'+imagePath(pic)+'"><h3>'+title+'</h3><p>'+copy+'</p></article>').join('')+'</div><footer><p>These steps help prevent dengue and other mosquito-borne diseases. If you feel ill, tell an adult and seek medical care.</p>'+btn('scores','See results','primary')+'</footer></section>'
 }

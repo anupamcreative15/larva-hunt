@@ -39,3 +39,6 @@ Code and artwork were produced with generative AI. Runtime behaviour is local ru
 
 ## Courtyard Breeze
 Original instrumental loop created for Larva Hunt using synthesized tones only. Run `node music-export.js` to export the same audio as a WAV file.
+
+
+Prevention cards follow CDC guidance on preventing mosquito bites. https://www.cdc.gov/mosquitoes/prevention/index.html

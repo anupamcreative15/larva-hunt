@@ -9,7 +9,7 @@ import {lens} from './lens.js'
 import {intro,demoIntro,win,loss} from './story.js'
 import {sound} from './audio.js'
 import {createHud} from './hud.js'
-import {btn,footerBack,menu,panel,settings,setup,pausePanel,help,lesson,controls,trouble,cap,map,inventory,results,storyMarkup,icon} from './ui.js'
+import {prevention,btn,footerBack,menu,panel,settings,setup,pausePanel,help,lesson,controls,trouble,cap,map,inventory,results,storyMarkup,icon} from './ui.js'
 import {storage,preferences,actionFor,assign,key,label as labelKey,names,scheme,layouts} from './bindings.js'
 import {snapshot,readSlot,resumeSlot} from './checkpoint.js'
 const $=id=>document.getElementById(id),ui=$('ui'),hud=$('hud'),world=$('world'),scope=$('scope')
@@ -137,6 +137,7 @@ function drawPage(){
  case 'settings':case 'access':html=settings(prefs,id==='access');break
  case 'inventory':html=panel('Utility belt',inventory(prefs));break
  case 'map':case 'review':html=panel('Neighbourhood',map(game));break
+ case 'prevention':html=prevention();break
  case 'results':html=results(game);break
  case 'diagnostics':
   html=panel('AI diagnostics','<p>Display the local rules, target behaviour and difficulty adjustments as you play.</p><p>The defeat preview ends this run. Use it for demonstrations.</p>',
@@ -205,7 +206,7 @@ function finishStory(){
  if(game.state==='INTRO_STORY'){
   if(replay){game.go('MAIN_MENU');replay=false;drawPage()}
   else start()
- }else if(game.go('RESULTS'))root('results')
+ }else if(game.go('RESULTS'))root('prevention')
 }
 function pause(id='paused'){
  if(!game.active)return
@@ -218,6 +219,7 @@ function back(){
   }else finishStory()
   return
  }
+ if(page==='prevention')return root('results')
  if(page==='results')return mainMenu()
  if(stack.length>1){
   stack.pop()
@@ -265,6 +267,7 @@ function action(id){
  case 'prev':index=Math.max(0,index-1);slide('prev');break
  case 'auto':auto=!auto;storyTime=0;ui.querySelector('[data-act=auto]').textContent=auto?'Auto on':'Auto off';break
  case 'skip':finishStory();break
+ case 'scores':root('results');break
  case 'retry':start();break
  case 'quit':
   confirmAction('Return to title?',game.demo?'This ends the jury run. Your campaign is separate.':(store.local?'Your campaign will be saved.':'Your progress will last until this page closes.')+' Continue returns you outside the lens.','Return to title',()=>{saveRun(true);mainMenu()});break
