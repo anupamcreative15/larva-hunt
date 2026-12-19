@@ -491,3 +491,31 @@ footer .back{margin-right:auto}
  #hud.inside{--dock:116px}
  #hud.inside .slot .icon{height:20px}
 }
+
+#ui[data-view=prevention]{background:radial-gradient(ellipse at top,#175965,#062337 80%)!important;display:grid;align-items:safe center;overflow:auto;color:#fff6de}
+.prevention{width:min(94vw,1160px);margin:auto;padding:3vh 0;font:700 clamp(16px,1.45vw,21px)/1.38 Arial,sans-serif}
+.prevention header{text-align:center;margin-bottom:3vh}
+.prevention small{font:24px Label,Arial;color:#78efda;letter-spacing:.16em}
+.prevention h2{font:clamp(32px,4.1vw,62px)/1.1 Hero,Arial,sans-serif;color:#ffcc47;margin:.15em 0}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw}
+.tips article{border-radius:20px;overflow:hidden;background:#fff4d9;color:#092936;box-shadow:0 6px #061d29;border:3px solid #fff4d9}
+.tips img{display:block;width:100%;height:clamp(110px,25vh,216px);object-fit:cover}
+.tips h3{font:clamp(23px,2.25vw,34px)/1.1 Label,Arial,sans-serif;color:#06565b;margin:18px 18px 9px;text-transform:uppercase}
+.tips p{margin:0 18px 22px}
+.prevention footer{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:4vh 0 0}
+.prevention footer p{max-width:68%;font-size:.93em;margin:0}
+.prevention footer button{min-width:175px}
+@media(max-width:720px) and (orientation:portrait){
+ .tips{grid-template-columns:1fr;gap:12px}
+ .tips article{position:relative;padding-left:29%}
+ .tips img{position:absolute;left:0;top:0;height:100%;width:29%}
+ .tips h3{margin:10px 12px 5px}.tips p{margin:0 12px 12px;font-size:14px}
+ .prevention footer{flex-direction:column;text-align:center;margin-top:16px}
+ .prevention footer p{max-width:100%}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .prevention{padding:10px 0;font-size:14px}
+ .prevention small{display:none}.prevention header{margin-bottom:8px}
+ .tips img{height:22vh}.tips h3{margin:8px;font-size:20px}.tips p{margin:0 8px 8px}
+ .prevention footer{margin-top:12px}
+}
