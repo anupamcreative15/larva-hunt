@@ -1,9 +1,26 @@
-export function attachStick(hud,axes){
+export function attachStick(hud,axes,store){
  const pad=document.createElement('div')
  pad.id='joystick'
  pad.setAttribute('aria-label','Movement joystick')
  pad.innerHTML='<span>▲</span><span>▶</span><span>▼</span><span>◀</span><b></b>'
- hud.append(pad)
+ const swap=document.createElement('button')
+ swap.type='button'
+ swap.id='swapStick'
+ const pref='larva-hunt-stick-right'
+ function side(right){
+  hud.dataset.stick=right?'right':'left'
+  swap.textContent=right?'← Stick left':'Stick right →'
+  swap.setAttribute('aria-label','Move joystick to the '+(right?'left':'right'))
+ }
+ side(store.read(pref)===true)
+ swap.onclick=e=>{
+  e.stopPropagation()
+  stop()
+  const right=hud.dataset.stick!=='right'
+  side(right)
+  store.write(pref,right)
+ }
+ hud.append(pad,swap)
  let id=null
  function stop(e){
   if(e&&e.pointerId!==id)return

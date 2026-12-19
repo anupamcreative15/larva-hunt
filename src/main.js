@@ -65,7 +65,7 @@ function apply(save=true){
  game.bindings=prefs.keys;game.easy=prefs.difficulty==='Easy';audio.levels()
  if(save)store.write('larva-hunt-v1',prefs)
 }
-const stopStick=attachStick(hud,(x,y)=>{keys.rightAxis=x;keys.forwardAxis=y})
+const stopStick=attachStick(hud,(x,y)=>{keys.rightAxis=x;keys.forwardAxis=y},store)
 function resetInput(){
  stopStick();origin=null;viewPointer=null;walking=null
  keys={};drag=zoom=false;lastPress='';lastKeyUntil=0
